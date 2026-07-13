@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tigereda Hotel — Addis Ababa Heritage</title>
+  <meta name="description" content="A historic 1954 heritage palace hotel in Piazza, Addis Ababa — old-world elegance meets modern luxury." />
+  <meta name="theme-color" content="#F7F2EA" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="habesha-tokens.css" />
+  <link rel="stylesheet" href="habesha-components.css" />
+  <style>
+    /* ---------- Additional Demo Styles ---------- */
+    .hab-hero__title .accent { color: var(--hab-crimson); }
+    .hab-hero__title .gold { color: var(--hab-gold); }
+    .grid--2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+    .grid--3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    @media (max-width: 720px) {
+      .grid--2, .grid--3 { grid-template-columns: 1fr; }
+    }
+    .menu-card {
+      background: var(--hab-surface);
+      border: 1px solid var(--hab-border);
+      border-radius: var(--hab-radius);
+      overflow: hidden;
+      backdrop-filter: blur(8px);
+    }
+    .menu-card__media {
+      aspect-ratio: 4/3;
+      background: linear-gradient(135deg, var(--hab-bg-deep), var(--hab-bg));
+      display: grid;
+      place-items: center;
+      font-family: var(--hab-font-accent);
+      color: var(--hab-text-muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--hab-border);
+    }
+    .menu-card__body { padding: 20px; }
+    .menu-card__title {
+      font-family: var(--hab-font-display);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin: 0 0 6px;
+    }
+    .menu-card__desc {
+      color: var(--hab-text-secondary);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .menu-card__price {
+      font-family: var(--hab-font-display);
+      font-size: 1.1rem;
+      color: var(--hab-crimson);
+      margin-top: 12px;
+      font-weight: 600;
+    }
+    .map-section {
+      background: linear-gradient(180deg, var(--hab-bg) 0%, var(--hab-bg-deep) 100%);
+      border-top: 1px solid var(--hab-border);
+      border-bottom: 1px solid var(--hab-border);
+    }
+    .markers-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 26px;
+      height: 42px;
+      border: 1px solid var(--hab-border-strong);
+      border-radius: 999px;
+      display: grid;
+      place-items: start center;
+      padding-top: 8px;
+      z-index: 1;
+    }
+    .scroll-hint span {
+      width: 4px;
+      height: 8px;
+      border-radius: 4px;
+      background: var(--hab-text-secondary);
+      animation: scrolldot 1.8s var(--hab-ease) infinite;
+    }
+    @keyframes scrolldot {
+      0% { opacity: 0; transform: translateY(0); }
+      40% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(14px); }
+    }
+  </style>
+</head>
+<body>
+  <!-- Vignette Background -->
+  <div class="hab-vignette" aria-hidden="true"></div>
+
+  <!-- Skip link -->
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <!-- Navigation -->
+  <header class="hab-nav" id="habNav">
+    <div class="hab-nav__inner">
+      <a href="#hero" class="hab-nav__brand" aria-label="Tigereda Hotel — home">
+        <span class="hab-nav__brand-mark">T</span>
+        <span class="hab-nav__brand-text">Tigereda Hotel</span>
+      </a>
+      <nav class="hab-nav__links" aria-label="Primary" id="habNavLinks">
+        <a href="#story">Our Story</a>
+        <a href="#experience">Experience</a>
+        <a href="#menu">Dining</a>
+        <a href="#lounge">Sky Lounge</a>
+        <a href="#location">Location</a>
+      </nav>
+      <button class="hab-nav__toggle" id="habNavToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO — Ghost Silhouette Transition -->
+    <section class="hab-hero" id="hero">
+      <div class="hab-hero__bg" aria-hidden="true"></div>
+
+      <!-- Rose Petals Container -->
+      <div class="hab-petals" id="habPetals" aria-hidden="true"></div>
+
+      <div class="hab-container hab-hero__inner">
+        <div class="hab-hero__visual">
+          <div class="hab-hero__silhouette" id="habSilhouette">
+            <!-- Frame 1: 1950s Suit + Fedora -->
+            <div class="hab-hero__silhouette--fedora" id="habFedora"></div>
+            <div class="hab-hero__silhouette--coat" id="habCoat"></div>
+            <!-- Frame 2: Modern Vest (hidden initially) -->
+            <div class="hab-hero__silhouette--vest" id="habVest"></div>
+            <div class="hab-hero__silhouette--tibeb" id="habTibeb"></div>
+          </div>
+        </div>
+        <div class="hab-hero__content">
+          <p class="hab-eyebrow hab-reveal">Est. 1954 E.C.</p>
+          <h1 class="hab-hero__title hab-reveal" data-delay="120">
+            <span id="heroText1">A legacy of<br /><span class="accent">heritage</span> &amp; <span class="gold">grace</span>.</span>
+            <span id="heroText2" style="display:none;">Carried forward<br />into <span class="gold">tomorrow</span>.</span>
+          </h1>
+          <p class="hab-hero__sub hab-reveal" data-delay="240" id="heroSub">
+            Founded in 1954 E.C. by the vision of Eyasu Asfaw — a historic palace hotel in the heart of Piazza, Addis Ababa.
+          </p>
+          <div class="hab-hero__cta hab-reveal" data-delay="360">
+            <a href="#experience" class="hab-btn hab-btn--primary">Explore</a>
+            <a href="#location" class="hab-btn hab-btn--ghost">Visit Us</a>
+          </div>
+        </div>
+      </div>
+
+      <a href="#story" class="scroll-hint" aria-label="Scroll to story">
+        <span></span>
+      </a>
+    </section>
+
+    <!-- Tilet Divider -->
+    <div class="hab-divider hab-divider--thick" aria-hidden="true"></div>
+
+    <!-- OUR STORY -->
+    <section class="hab-section" id="story">
+      <div class="hab-container">
+        <header class="hab-section__head hab-reveal">
+          <p class="hab-eyebrow">Our Story</p>
+          <h2 class="hab-section__title">From 1954 to today — a family legacy.</h2>
+        </header>
+        <div class="grid grid--2 hab-reveal" data-delay="80">
+          <div class="hab-card">
+            <h3 class="hab-card__title">The Foundation</h3>
+            <p class="hab-card__desc">
+              Founded in 1954 E.C. by Eyasu Asfaw, Tigereda Hotel began as a vision to create a welcoming sanctuary in Piazza — blending mid-century Ethiopian-Italian fusion architecture with the warmth of Habesha hospitality.
+            </p>
+          </div>
+          <div class="hab-card">
+            <h3 class="hab-card__title">The Modern Era</h3>
+            <p class="hab-card__desc">
+              Carried forward into tomorrow by Tadesse Eyasu, the hotel now stands as a testament to generational leadership — preserving its heritage while unveiling the VIP Sky Lounge with panoramic views of the Eliana Hotel.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tilet Divider -->
+    <div class="hab-divider" aria-hidden="true">
+      <span class="hab-divider__line"></span>
+      <span class="hab-divider__pattern">
+        <span class="hab-divider__diamond"></span>
+        <span class="hab-divider__cross"></span>
+        <span class="hab-divider__diamond"></span>
+      </span>
+      <span class="hab-divider__line"></span>
+    </div>
+
+    <!-- DINING -->
+    <section class="hab-section" id="menu">
+      <div class="hab-container">
+        <header class="hab-section__head hab-reveal">
+          <p class="hab-eyebrow">Dining</p>
+          <h2 class="hab-section__title">An authentic Habesha feast.</h2>
+        </header>
+        <div class="grid grid--3 hab-reveal" data-delay="80">
+          <div class="menu-card">
+            <div class="menu-card__media">Key Wot</div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Key Wot</h3>
+              <p class="menu-card__desc">Rich, glossy spicy beef stew — the heart of Ethiopian cuisine.</p>
+              <div class="menu-card__price">ETB 420</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card__media">Kikil Broth</div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Kikil Broth</h3>
+              <p class="menu-card__desc">Golden slow-cooked lamb broth with green chilies.</p>
+              <div class="menu-card__price">ETB 380</div>
+            </div>
+          </div>
+          <div class="menu-card">
+            <div class="menu-card__media">Tibs Firfir</div>
+            <div class="menu-card__body">
+              <h3 class="menu-card__title">Tibs Firfir</h3>
+              <p class="menu-card__desc">Texturized folds of spiced beef atop fluffy injera.</p>
+              <div class="menu-card__price">ETB 450</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tilet Divider -->
+    <div class="hab-divider" aria-hidden="true">
+      <span class="hab-divider__line"></span>
+      <span class="hab-divider__pattern">
+        <span class="hab-divider__diamond"></span>
+        <span class="hab-divider__cross"></span>
+        <span class="hab-divider__diamond"></span>
+      </span>
+      <span class="hab-divider__line"></span>
+    </div>
+
+    <!-- SKY LOUNGE -->
+    <section class="hab-section" id="lounge">
+      <div class="hab-container">
+        <header class="hab-section__head hab-reveal">
+          <p class="hab-eyebrow">VIP Experience</p>
+          <h2 class="hab-section__title">The Sky Lounge — panoramic elegance.</h2>
+        </header>
+        <div class="hab-card hab-reveal" data-delay="80">
+          <p class="hab-card__desc" style="max-width: 680px;">
+            Massive floor-to-ceiling glass windows frame a direct panoramic view over historic Piazza and the modern Eliana Hotel at sunset. Minimal, high-end seating blends seamlessly with rustic Ethiopian wood and gold accents.
+          </p>
+          <a href="#contact" class="hab-btn hab-btn--gold" style="margin-top: 20px;">Reserve a Table</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATION / MAP -->
+    <section class="hab-section map-section" id="location">
+      <div class="hab-container">
+        <header class="hab-section__head hab-reveal">
+          <p class="hab-eyebrow">Location</p>
+          <h2 class="hab-section__title">Find us in Piazza.</h2>
+        </header>
+        <div class="hab-card hab-reveal" data-delay="80">
+          <div style="aspect-ratio: 16/9; background: var(--hab-bg-deep); border-radius: var(--hab-radius-sm); display: grid; place-items: center; color: var(--hab-text-muted); font-family: var(--hab-font-accent); font-size: 0.9rem; letter-spacing: 0.05em; border: 1px dashed var(--hab-border-strong);">
+            [ Mapbox / Google Maps — sepia woodcut style ]
+          </div>
+          <div class="markers-row">
+            <div class="hab-map-marker hab-map-marker--rose">
+              <svg class="hab-map-marker__icon" viewBox="0 0 24 24" fill="none" stroke="#9E1B2C" stroke-width="2">
+                <path d="M12 21s-6-4.35-6-10a6 6 0 0 1 12 0c0 5.65-6 10-6 10z"/>
+                <circle cx="12" cy="11" r="2.5" fill="#9E1B2C" stroke="none"/>
+              </svg>
+              Tigereda Hotel
+            </div>
+            <div class="hab-map-marker hab-map-marker--crown">
+              <svg class="hab-map-marker__icon" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2">
+                <path d="M2 20h20L18 8l-4 8-4-8-4 8-4-8-2 4z"/>
+              </svg>
+              Itegue Taytu Hotel
+            </div>
+            <div class="hab-map-marker hab-map-marker--lion">
+              <svg class="hab-map-marker__icon" viewBox="0 0 24 24" fill="none" stroke="#2C2520" stroke-width="2">
+                <path d="M12 2L2 7l2 12h16l2-12L12 2z"/>
+                <circle cx="12" cy="13" r="2" fill="#2C2520" stroke="none"/>
+              </svg>
+              Piazza Monuments
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="hab-footer">
+    <div class="hab-container hab-footer__inner">
+      <p style="color: var(--hab-text-muted); font-size: 0.88rem; margin: 0;">&copy; <span id="habYear"></span> Tigereda Hotel. Crafted with heritage.</p>
+    </div>
+  </footer>
+
+  <script>
+    /* ---------- Habesha Interactions ---------- */
+    (function () {
+      "use strict";
+
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const $ = (sel, ctx) => (ctx || document).querySelector(sel);
+      const $$ = (sel, ctx) => Array.from((ctx || document).querySelectorAll(sel));
+
+      /* ---------- Nav Scroll ---------- */
+      const nav = $("#habNav");
+      const onScroll = () => { if (nav) nav.classList.toggle("is-scrolled", window.scrollY > 12); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* ---------- Mobile Nav ---------- */
+      const navToggle = $("#habNavToggle");
+      const navLinks = $("#habNavLinks");
+      if (navToggle && navLinks) {
+        navToggle.addEventListener("click", () => {
+          const open = navLinks.classList.toggle("is-open");
+          navToggle.setAttribute("aria-expanded", String(open));
+        });
+        navLinks.addEventListener("click", (e) => {
+          if (e.target.tagName === "A") {
+            navLinks.classList.remove("is-open");
+            navToggle.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      /* ---------- Reveal ---------- */
+      const revealEls = $$(".hab-reveal");
+      revealEls.forEach((el) => {
+        const d = el.getAttribute("data-delay");
+        if (d) el.style.setProperty("--d", d + "ms");
+      });
+      if ("IntersectionObserver" in window && !reduceMotion) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                io.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
+        );
+        revealEls.forEach((el) => io.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add("is-visible"));
+      }
+
+      /* ---------- Hero Transition — Petals & Silhouette Swap ---------- */
+      const silhouette = $("#habSilhouette");
+      const fedora = $("#habFedora");
+      const coat = $("#habCoat");
+      const vest = $("#habVest");
+      const tibeb = $("#habTibeb");
+      const heroText1 = $("#heroText1");
+      const heroText2 = $("#heroText2");
+      const heroSub = $("#heroSub");
+      const petalsContainer = $("#habPetals");
+
+      function spawnPetal() {
+        if (!petalsContainer) return;
+        const petal = document.createElement("div");
+        petal.className = "hab-petal";
+        petal.style.left = Math.random() * 100 + "%";
+        petal.style.top = -(Math.random() * 60 + 20) + "px";
+        petal.style.setProperty("--dx", (Math.random() * 200 - 100) + "px");
+        petal.style.setProperty("--dy", (Math.random() * 200 + 200) + "px");
+        petal.style.setProperty("--rot", (Math.random() * 720 + 360) + "deg");
+        petal.style.animationDuration = (Math.random() * 3 + 4) + "s";
+        petalsContainer.appendChild(petal);
+        setTimeout(() => petal.remove(), 8000);
+      }
+
+      function transitionToModern() {
+        // Fade out coat and fedora
+        if (coat) coat.style.opacity = "0";
+        if (fedora) fedora.style.opacity = "0";
+        if (fedora) fedora.style.transform = "translateX(-50%) translateY(-40px) rotate(-20deg)";
+
+        // Spawn petals
+        const petalInterval = setInterval(spawnPetal, 120);
+        setTimeout(() => clearInterval(petalInterval), 3000);
+
+        // Transition text
+        setTimeout(() => {
+          if (heroText1) heroText1.style.display = "none";
+          if (heroText2) heroText2.style.display = "block";
+          if (heroSub) heroSub.textContent = "Carried forward into tomorrow by Tadesse Eyasu. Welcome to Tigereda Hotel.";
+        }, 800);
+
+        // Show vest
+        setTimeout(() => {
+          if (vest) vest.style.opacity = "1";
+          if (tibeb) tibeb.style.opacity = "0.6";
+        }, 1200);
+      }
+
+      // Trigger transition after page load
+      setTimeout(transitionToModern, 3500);
+
+      /* ---------- Footer Year ---------- */
+      const yearEl = $("#habYear");
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    })();
+  </script>
+</body>
+</html>

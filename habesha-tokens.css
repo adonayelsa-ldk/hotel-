@@ -1,0 +1,65 @@
+/* =========================================================
+   Habesha Design Token System — Tigereda Hotel
+   Old-world Addis Ababa aesthetic
+   ========================================================= */
+
+:root {
+  /* ---------- Brand Colors ---------- */
+  --hab-bg: #F7F2EA;
+  --hab-bg-deep: #EDE6D8;
+  --hab-crimson: #9E1B2C;
+  --hab-crimson-soft: rgba(158, 27, 44, 0.12);
+  --hab-crimson-glow: rgba(158, 27, 44, 0.25);
+  --hab-gold: #D4AF37;
+  --hab-gold-soft: rgba(212, 175, 55, 0.15);
+  --hab-gold-glow: rgba(212, 175, 55, 0.35);
+  --hab-ink: #2C2520;
+  --hab-ink-soft: rgba(44, 37, 32, 0.65);
+  --hab-parchment: #F7F2EA;
+  --hab-surface: rgba(247, 242, 234, 0.85);
+  --hab-border: rgba(44, 37, 32, 0.12);
+  --hab-border-strong: rgba(44, 37, 32, 0.22);
+  --hab-text: #2C2520;
+  --hab-text-secondary: #6B5E53;
+  --hab-text-muted: #9B8E82;
+
+  /* ---------- Typography ---------- */
+  --hab-font-display: 'Playfair Display', 'Merriweather', Georgia, 'Times New Roman', serif;
+  --hab-font-body: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --hab-font-accent: 'Plus Jakarta Sans', 'Inter', sans-serif;
+
+  /* ---------- Spacing ---------- */
+  --hab-space-xs: 6px;
+  --hab-space-sm: 12px;
+  --hab-space-md: 24px;
+  --hab-space-lg: 40px;
+  --hab-space-xl: 64px;
+  --hab-space-2xl: 96px;
+  --hab-maxw: 1200px;
+
+  /* ---------- Radii ---------- */
+  --hab-radius-sm: 8px;
+  --hab-radius: 16px;
+  --hab-radius-lg: 24px;
+  --hab-radius-pill: 999px;
+
+  /* ---------- Shadows ---------- */
+  --hab-shadow-sm: 0 2px 8px rgba(44, 37, 32, 0.06);
+  --hab-shadow: 0 8px 32px rgba(44, 37, 32, 0.10);
+  --hab-shadow-lg: 0 24px 64px rgba(44, 37, 32, 0.14);
+  --hab-shadow-gold: 0 4px 24px rgba(212, 175, 55, 0.20);
+
+  /* ---------- Transitions ---------- */
+  --hab-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hab-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --hab-duration: 0.5s;
+  --hab-duration-fast: 0.25s;
+
+  /* ---------- Z-index ---------- */
+  --hab-z-base: 0;
+  --hab-z-dropdown: 50;
+  --hab-z-sticky: 80;
+  --hab-z-overlay: 100;
+  --hab-z-modal: 200;
+  --hab-z-loader: 300;
+}
